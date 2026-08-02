@@ -1,15 +1,18 @@
 {
+  "primary_method": "v8_boundary_to_ego_pretraining",
   "protocol": {
     "outer_seeds": [10, 11, 12, 13, 14, 15],
     "evaluation": "stratified observed-label 80/20 outer split",
     "metric": "F1 at fixed threshold 0.5",
     "gnn_labels": "entropy-diverse active learning",
-    "xgboost_labels": "random selection at the same pool budget"
+    "xgboost_labels": "random selection at the same pool budget",
+    "community_labels": "none",
+    "he_clean31": "graph-construction-only"
   },
-  "results": {
+  "v4_reference_budget_curves": {
     "amazon_cn": {
-      "0.05": {"active_gnn": {"mean": 0.8895531726, "std": 0.0180638328}, "random_xgboost": {"mean": 0.8237336203, "std": 0.02274527896}},
-      "0.10": {"active_gnn": {"mean": 0.9192884381, "std": 0.0124317151}, "random_xgboost": {"mean": 0.8647510370, "std": 0.00756566463}},
+      "0.05": {"active_gnn": {"mean": 0.8895531726, "std": 0.0180638328}, "random_xgboost": {"mean": 0.8237336203, "std": 0.0227452790}},
+      "0.10": {"active_gnn": {"mean": 0.9192884381, "std": 0.0124317151}, "random_xgboost": {"mean": 0.8647510370, "std": 0.0075656646}},
       "0.50": {"active_gnn": {"mean": 0.9319895735, "std": 0.0092835900}, "random_xgboost": {"mean": 0.9056852268, "std": 0.0122941741}}
     },
     "he_amazon": {
@@ -17,5 +20,10 @@
       "0.10": {"active_gnn": {"mean": 0.7931570205, "std": 0.0133085945}, "random_xgboost": {"mean": 0.6720203652, "std": 0.0277068371}},
       "0.50": {"active_gnn": {"mean": 0.8152941173, "std": 0.0134854618}, "random_xgboost": {"mean": 0.7556054701, "std": 0.0191851773}}
     }
-  }
+  },
+  "v8_development_frozen_active_50": {
+    "amazon_cn": {"active_gnn": {"mean": 0.9310452527, "std": 0.0095870040}, "random_xgboost": {"mean": 0.9056852268, "std": 0.0122941741}},
+    "he_amazon": {"active_gnn": {"mean": 0.8206518234, "std": 0.0111603756}, "random_xgboost": {"mean": 0.7556054701, "std": 0.0191851773}}
+  },
+  "v8_development_note": "The v8 rows are a six-seed frozen-v4-label-set counterfactual. Run src/run_v8.py to regenerate live active-learning budget curves."
 }

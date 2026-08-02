@@ -1,4 +1,7 @@
-"""Run the compact v4 GraphSAGE + active-learning protocol.
+"""Run the compact v4 reference GraphSAGE + active-learning protocol.
+
+This file is retained only for an exact baseline comparison.  The primary
+release entry point is ``src/run_v8.py``.
 
 The classifier always consumes native UserFeature.txt.  Amazon-CN uses its
 original J01 graph; HE-Amazon uses a k-NN graph built from the included aligned
